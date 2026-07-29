@@ -21,8 +21,14 @@ def create_monitor(
         method = monitor.method,
         check_interval= monitor.check_interval,
         latency_threshold= monitor.latency_threshold,
-        timeout_seconds= monitor.timeout_seconds
+        timeout_seconds= monitor.timeout_seconds,
+        headers= monitor.headers,
+        query_params= monitor.query_params,
+        request_body= monitor.request_body,
+        expected_status_code= monitor.expected_status_code,
+        expected_response= monitor.expected_response
     )
+
     db.add(new_monitor)
     db.commit()
     db.refresh(new_monitor)
@@ -101,13 +107,9 @@ def update_monitor(
             detail = "Monitor not found"
         )
     
-    existing_monitor.name = monitor.name
-    existing_monitor.url = monitor.url
-    existing_monitor.method = monitor.method
-    existing_monitor.check_interval = monitor.check_interval
-    existing_monitor.latency_threshold = monitor.latency_threshold
-    existing_monitor.timeout_seconds = monitor.timeout_seconds
-    existing_monitor.is_active = monitor.is_active
+    #update all the fields
+    for key, value in monitor.model_dump().items():
+        setattr(existing_monitor, key, value)
 
     db.commit()
     db.refresh(existing_monitor)
