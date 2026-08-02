@@ -1,5 +1,7 @@
+import string
+from fastapi import status
 from app.database import Base
-from sqlalchemy import Column, ForeignKey, Integer, String, DateTime, Boolean
+from sqlalchemy import Column, ForeignKey, Integer, String, DateTime, Boolean, null
 from datetime import datetime
 from sqlalchemy.orm import relationship
 
@@ -40,6 +42,18 @@ class User(Base):
     last_login = Column(
         DateTime,
         nullable=True
+    )
+
+    status_slug = Column(
+        String(100),
+        unique= True,
+        nullable= False
+    )
+
+    public_status_enabled = Column(
+        Boolean,
+        default= False,
+        nullable= False
     )
 
     monitors = relationship("Monitor", back_populates="user")

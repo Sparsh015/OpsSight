@@ -27,7 +27,8 @@ def signup(user : UserSignup):
     new_user = User(
         username = user.username,
         email = user.email,
-        password_hash = hashed_password
+        password_hash = hashed_password,
+        status_slug=user.username
     )
     db.add(new_user)
     db.commit()
