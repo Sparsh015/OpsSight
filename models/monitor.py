@@ -28,3 +28,4 @@ class Monitor(Base):
     user = relationship("User", back_populates="monitors")
     check_results = relationship("CheckResult",back_populates="monitor")
     incidents = relationship("Incident",back_populates="monitor")
+    maintenance_windows = relationship("MaintenanceWindow",back_populates="monitor")
