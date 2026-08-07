@@ -1,10 +1,11 @@
 from pydantic import BaseModel
 from datetime import datetime
+from typing import Optional
 
 class StatusMonitor(BaseModel):
     name : str
     status : str
-    uptime : float | None = None
+    uptime : Optional[float] = None
 
 
 class StatusPage(BaseModel):
