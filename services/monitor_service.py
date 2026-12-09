@@ -88,7 +88,7 @@ def perform_monitor_check(
             )
 
         if (
-            monitor.expected_response is not None
+            monitor.expected_response
             and response_json != monitor.expected_response
         ):
             is_success = False
